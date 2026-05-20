@@ -4,10 +4,13 @@ import java.util.List;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.danhnlc.configuration.JwtProvider;
 import com.danhnlc.exception.UserException;
+import com.danhnlc.mapper.UserMapper;
 import com.danhnlc.modal.User;
+import com.danhnlc.payload.dto.user.UserDto;
 import com.danhnlc.repository.UserRepository;
 import com.danhnlc.service.UserService;
 
@@ -21,43 +24,51 @@ public class UserServiceImpl implements UserService {
     private final JwtProvider jwtProvider;
 
     @Override
-    public User getUserFromToken(String token) throws UserException {
+    @Transactional(readOnly = true)
+    public UserDto getUserFromToken(String token) throws UserException {
         String email = jwtProvider.getEmailFromToken(token);
         User user = userRepository.findByEmail(email);
         if (user == null) {
             throw new UserException("Invalid token !");
         }
-        return user;
+        return UserMapper.toDTO(user);
     }
 
     @Override
-    public User getCurrentUser() throws UserException {
+    @Transactional(readOnly = true)
+    public UserDto getCurrentUser() throws UserException {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         User user = userRepository.findByEmail(email);
         if (user == null) {
             throw new UserException("User not found !");
         }
-        return user;
+        return UserMapper.toDTO(user);
     }
 
     @Override
-    public User getUserByEmail(String email) throws UserException {
+    @Transactional(readOnly = true)
+    public UserDto getUserByEmail(String email) throws UserException {
         User user = userRepository.findByEmail(email);
         if (user == null) {
             throw new UserException("User not found !");
         }
-        return user;
+        return UserMapper.toDTO(user);
     }
 
     @Override
-    public User getUserById(Long id) throws UserException {
-        return userRepository.findById(id).orElseThrow(
-                () -> new UserException("User not found !"));
+    @Transactional(readOnly = true)
+    public UserDto getUserById(Long id) throws UserException {
+        return userRepository.findById(id)
+                .map(UserMapper::toDTO)
+                .orElseThrow(() -> new UserException("User not found !"));
     }
 
     @Override
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(UserMapper::toDTO)
+                .toList();
     }
 
 }

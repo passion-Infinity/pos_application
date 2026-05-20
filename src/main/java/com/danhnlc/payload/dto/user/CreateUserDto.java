@@ -6,9 +6,9 @@ import lombok.Data;
 
 @Data
 public class CreateUserDto {
-    public String email;
-    public String password;
-    public String fullName;
-    public String phone;
-    public UserRole role;
+    private String email;
+    private String password;
+    private String fullName;
+    private String phone;
+    private UserRole role;
 }

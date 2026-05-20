@@ -15,7 +15,7 @@ import com.danhnlc.exception.UserException;
 import com.danhnlc.mapper.UserMapper;
 import com.danhnlc.modal.User;
 import com.danhnlc.payload.dto.user.CreateUserDto;
-import com.danhnlc.payload.dto.user.UserDto;
+import com.danhnlc.payload.dto.user.LoginRequest;
 import com.danhnlc.payload.response.AuthResponse;
 import com.danhnlc.repository.UserRepository;
 import com.danhnlc.service.AuthService;
@@ -70,9 +70,9 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public AuthResponse login(UserDto userDto) throws UserException {
-        String email = userDto.getEmail();
-        String password = userDto.getPassword();
+    public AuthResponse login(LoginRequest loginRequest) throws UserException {
+        String email = loginRequest.getEmail();
+        String password = loginRequest.getPassword();
         Authentication authentication = authenticate(email, password);
 
         SecurityContextHolder.getContext().setAuthentication(authentication);

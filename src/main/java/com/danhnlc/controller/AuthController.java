@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.danhnlc.exception.UserException;
 import com.danhnlc.payload.dto.user.CreateUserDto;
-import com.danhnlc.payload.dto.user.UserDto;
+import com.danhnlc.payload.dto.user.LoginRequest;
 import com.danhnlc.payload.response.AuthResponse;
 import com.danhnlc.service.AuthService;
 
@@ -32,10 +32,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> loginHandler(
-            @RequestBody UserDto userDto)
+            @RequestBody LoginRequest loginRequest)
             throws UserException {
 
-        return ResponseEntity.ok(authService.login(userDto));
+        return ResponseEntity.ok(authService.login(loginRequest));
     }
 
 }

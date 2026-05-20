@@ -11,7 +11,6 @@ public class UserDto {
     private Long id;
     private String fullName;
     private String email;
-    private String password;
     private String phone;
     private UserRole role;
     private LocalDateTime createdAt;

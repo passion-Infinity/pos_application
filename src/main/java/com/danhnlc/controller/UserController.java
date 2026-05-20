@@ -10,8 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.danhnlc.exception.UserException;
-import com.danhnlc.mapper.UserMapper;
-import com.danhnlc.modal.User;
 import com.danhnlc.payload.dto.user.UserDto;
 import com.danhnlc.service.UserService;
 
@@ -26,22 +24,19 @@ public class UserController {
     @GetMapping("/profile")
     public ResponseEntity<UserDto> getUserProfile(
             @RequestHeader("Authorization") String token) throws UserException {
-        User user = userService.getUserFromToken(token);
-        return ResponseEntity.ok(UserMapper.toDTO(user));
+        return ResponseEntity.ok(userService.getUserFromToken(token));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> getUserById(
             @RequestHeader("Authorization") String token,
             @PathVariable Long id) throws UserException {
-        User user = userService.getUserById(id);
-        return ResponseEntity.ok(UserMapper.toDTO(user));
+        return ResponseEntity.ok(userService.getUserById(id));
     }
 
     @GetMapping
     public ResponseEntity<List<UserDto>> getAllUsers(
             @RequestHeader("Authorization") String token) throws UserException {
-        List<User> users = userService.getAllUsers();
-        return ResponseEntity.ok(users.stream().map(UserMapper::toDTO).toList());
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 }
