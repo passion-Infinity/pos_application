@@ -1,6 +1,8 @@
 package com.danhnlc.modal;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.danhnlc.domain.StoreStatus;
 
@@ -10,6 +12,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
@@ -38,6 +41,9 @@ public class Store {
 
     @OneToOne
     private User storeAdmin;
+
+    @OneToMany(mappedBy = "store")
+    private List<User> employees = new ArrayList<>();
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

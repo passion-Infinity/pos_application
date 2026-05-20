@@ -1,5 +1,7 @@
 package com.danhnlc.payload.dto.store;
 
+import java.time.LocalDateTime;
+
 import com.danhnlc.domain.StoreStatus;
 import com.danhnlc.payload.dto.user.UserDto;
 
@@ -11,8 +13,6 @@ public class StoreDto {
 
     private String branch;
 
-    private String email;
-
     private UserDto storeAdmin;
 
     private String description;
@@ -22,4 +22,8 @@ public class StoreDto {
     private StoreStatus status;
 
     private StoreContactDto contact;
+
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
 }

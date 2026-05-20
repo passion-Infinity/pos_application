@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
@@ -44,6 +45,9 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    @ManyToOne
+    private Store store;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

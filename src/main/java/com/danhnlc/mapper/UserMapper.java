@@ -16,4 +16,17 @@ public class UserMapper {
         userDto.setLastLogin(user.getLastLogin());
         return userDto;
     }
+
+    public static User toEntity(UserDto userDto) {
+        User user = new User();
+        user.setId(userDto.getId());
+        user.setEmail(userDto.getEmail());
+        user.setFullName(userDto.getFullName());
+        user.setPhone(userDto.getPhone());
+        user.setRole(userDto.getRole());
+        user.setCreatedAt(userDto.getCreatedAt());
+        user.setUpdatedAt(userDto.getUpdatedAt());
+        user.setLastLogin(userDto.getLastLogin());
+        return user;
+    }
 }
